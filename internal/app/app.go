@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS chunks(id INTEGER PRIMARY KEY AUTOINCREMENT, note_id 
 CREATE INDEX IF NOT EXISTS ix_chunks ON chunks(note_id);
 CREATE INDEX IF NOT EXISTS ix_chunks_own ON chunks(workspace_id,user_id,vec_by);
 CREATE VIRTUAL TABLE IF NOT EXISTS chunkidx USING fts5(text, title, tokenize='porter unicode61 remove_diacritics 2');
+INSERT INTO chunkidx(chunkidx,rank) VALUES('secure-delete',1);
 CREATE TRIGGER IF NOT EXISTS chunks_gone AFTER DELETE ON chunks BEGIN DELETE FROM chunkidx WHERE rowid=old.id; END;
 CREATE TABLE IF NOT EXISTS prefs(workspace_id INTEGER NOT NULL, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, daily TEXT NOT NULL DEFAULT 'Daily', format TEXT NOT NULL DEFAULT 'md', template_id INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(workspace_id,user_id));
 CREATE TABLE IF NOT EXISTS devices(id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id INTEGER NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, name TEXT NOT NULL, prefix TEXT NOT NULL, hash TEXT NOT NULL UNIQUE, scope TEXT NOT NULL, folder TEXT NOT NULL DEFAULT '', last_seen INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL);
