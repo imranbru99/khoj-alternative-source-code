@@ -34,7 +34,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/notes", Label: "Notes", Icon: "file", Min: "viewer"}, {Href: "/app/ask", Label: "Ask", Icon: "chat", Min: "viewer"}, {Href: "/app/watches", Label: "Standing questions", Icon: "clock", Min: "viewer"}, {Href: "/app/map", Label: "Map", Icon: "share", Min: "viewer"}, {Href: "/app/sync", Label: "Sync", Icon: "folder", Min: "viewer"}, {Href: "/app/shared", Label: "Shared", Icon: "users", Min: "viewer"}, {Href: "/app/templates", Label: "Templates", Icon: "layers", Min: "viewer"}, {Href: "/app/vocabulary", Label: "Vocabulary", Icon: "book", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"questions": "questions"},
+	Metrics: map[string]string{"questions": "questions"},
+	Post: platform.Post{Title: "Write the link before the note", Summary: "How a pile of notes becomes something you can walk through.",
+		Body: "Folders ask where a note belongs. Links ask what it has to do with something else, and that question is easier to answer while you write.\n\nPut double square brackets around a name as soon as you mention it, even if the note behind it does not exist yet. When the same empty name turns up for the third time, you know what to write next.\n\nDo not tidy up old notes for their own sake. Repair a note when you pass through it. In Postil your notes stay ordinary files, so nothing is lost if you change your mind about the tool."},
 	About:     []string{"A postil is a note in the margin of a page. For centuries, readers wrote them to connect one text with another.", "We think your notes should be ordinary files that outlive any app, that software should show where an answer comes from, and that nothing you wrote should ever be lost by a machine."},
 	DocsIntro: "Connect a folder or a script to your own notes with a device key, and manage shared templates and vocabulary with a workspace key.",
 }
