@@ -1,0 +1,5 @@
+{{define "page"}}{{template "apptop" .}}<div class="leaf"><div class="text"><p class="row between"><a href="/app/day/{{.Before}}">The day before</a><a href="/app/day/{{.After}}">The day after</a></p><h2 class="big">{{.Title}}</h2>
+{{if .Daily}}<div class="read">{{.Html}}</div><p><a class="btn ghost small" href="/app/notes/{{.Daily.id}}">Open with margin</a></p>{{else}}<form method="post" action="/app/day/{{.Date}}"><p class="note">There is no daily note for this date.</p><button class="btn">Write one</button></form>{{end}}
+{{if .Others}}<h2>Also from this day</h2><div class="rows">{{range .Others}}<a class="line" href="/app/notes/{{.id}}"><span><b>{{.title}}</b><small>{{.Peek}}</small></span></a>{{end}}</div>{{end}}</div>
+<div class="side"><section><h2>Before, on this date</h2>{{template "back" .Back}}</section>{{if .Mentions}}<section><h2>Notes that link to this day</h2>{{range .Mentions}}<div class="slip"><a href="/app/notes/{{.id}}">{{.title}}</a></div>{{end}}</section>{{end}}</div></div>
+{{template "append" .}}{{end}}

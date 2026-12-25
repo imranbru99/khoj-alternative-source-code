@@ -1,0 +1,5 @@
+{{define "page"}}{{template "apptop" .}}<form method="post" action="{{if .New}}/app/new{{else}}/app/notes/{{.N.id}}{{end}}" class="write" id="write">{{if .New}}{{if .Templates}}<div class="tools"><p class="row">{{range .Templates}}<a class="btn small {{if ne .id $.Template}}ghost{{end}}" href="/app/new?template={{.id}}&amp;title={{$.Asked}}" title="{{.about}}">{{.name}}</a>{{end}}</p></div>{{end}}<div class="path"><label for="path">File</label><input id="path" name="path" value="{{.File}}" required maxlength="240"></div>{{else}}<input type="hidden" name="rev" value="{{.N.rev}}"><p class="note">{{.File}}</p>{{end}}
+<textarea name="body" id="body" maxlength="{{.Max}}" aria-label="Text of the note" autofocus spellcheck="true">
+{{.Body}}</textarea><ul class="names" id="names" hidden aria-label="Notes to link to"></ul>
+<p class="row"><button class="btn">Save</button><a class="btn ghost" href="{{if .New}}/app/notes{{else}}/app/notes/{{.N.id}}{{end}}">Cancel</a><span class="note">Type [[ to link a note. Ctrl and S saves.</span></p></form>
+{{template "append" .}}{{end}}

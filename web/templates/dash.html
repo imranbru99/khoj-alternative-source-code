@@ -1,0 +1,10 @@
+{{define "page"}}{{template "apptop" .}}<div class="leaf"><div class="text"><h2 class="big">{{.Date}}</h2>
+<form method="post" action="/app/capture" class="add"><textarea name="text" rows="1" required maxlength="20000" placeholder="Write a line for today" aria-label="A line for today" data-grow data-enter></textarea><button class="btn">Add</button></form>
+{{if .Daily}}<div class="read{{if eq .Daily.title .Date}} same{{end}}">{{.Html}}</div><p class="row"><a class="btn ghost small" href="/app/notes/{{.Daily.id}}/edit">Edit today's note</a><a class="btn ghost small" href="/app/notes/{{.Daily.id}}">Open with margin</a></p>{{else}}<p class="note">Nothing is written for today yet. The first line starts the page.</p>{{end}}
+<h2>Changed lately</h2><div class="rows">{{range .Recent}}<a class="line" href="/app/notes/{{.id}}"><span><b>{{.title}}</b><small>{{.path}}</small></span><span><small>{{ago .updated_at}}</small></span></a>{{else}}<p class="note">You have no notes yet. <a href="/app/new">Write one</a>, <a href="/app/data">import a folder</a> or <a href="/app/sync">connect a device</a>.</p>{{end}}</div>
+<p class="row"><a class="btn" href="/app/new">New note</a><span class="note">{{.Count}} notes, {{.Links}} links</span></p></div>
+<div class="side">{{if .Clashes}}<section><h2>Two texts for one note</h2>{{range .Clashes}}<div class="slip"><a href="/app/conflicts/{{.id}}">{{.title}}</a><p>A device and the server had different texts. Both are kept.</p></div>{{end}}</section>{{end}}
+{{if .Found}}<section><h2>Standing questions</h2>{{range .Found}}<div class="slip"><a href="/app/watches/{{.watch}}?finding={{.id}}">{{.question}}</a><p>{{.n}} new, {{ago .created_at}}</p></div>{{end}}</section>{{end}}
+<section><h2>On this day</h2>{{template "back" .Back}}</section>
+{{if .Missing}}<section><h2>Links without a note</h2>{{range .Missing}}<div class="slip"><a class="wiki missing" href="/app/new?title={{.text}}">{{.text}}</a><p>in {{if gt .n 1}}{{.n}} notes{{else}}<a href="/app/notes/{{.note}}">{{.title}}</a>{{end}}</p></div>{{end}}</section>{{end}}</div></div>
+{{template "append" .}}{{end}}

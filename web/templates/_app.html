@@ -1,0 +1,12 @@
+{{define "back"}}{{range .}}<div class="back"><b><a href="/app/day/{{.Date}}">{{.Label}}</a></b>{{range .Notes}}<div class="slip"><a href="/app/notes/{{.id}}">{{.title}}</a><p>{{.Peek}}</p></div>{{end}}</div>{{else}}<p class="note">Nothing from this date yet. Come back in a week, a month and a year.</p>{{end}}{{end}}
+{{define "diff"}}<div class="diff">{{range .}}<div class="{{.kind}}">{{.text}}</div>{{else}}<div class="gap">Both texts are empty.</div>{{end}}</div>{{end}}
+{{define "extradocs"}}<h2>Your own notes</h2><p>Notes are private, so workspace keys cannot reach them. Create a <b>device key</b> under Sync. It opens the notes of one person, with one of three scopes: read and write, read, or only add lines to the daily note. It can be limited to a folder. The limit is 1,200 requests per minute.</p><pre>curl {{.Base}}/api/v1/sync/search?q=levain -H "Authorization: Bearer $DEVICE_KEY"
+
+curl -X POST {{.Base}}/api/v1/sync/ask -H "Authorization: Bearer $DEVICE_KEY" \
+  -d '{"question": "How long does the starter need in winter?"}'
+
+curl -X POST {{.Base}}/api/v1/sync/capture -H "Authorization: Bearer $DEVICE_KEY" \
+  -d '{"text": "Buy rye flour #baking"}'</pre><div class="scroll"><table><tr><th>Request</th><th>What it does</th></tr><tr><td><code>GET /api/v1/sync/me</code></td><td>Person, workspace and rights of the key</td></tr><tr><td><code>GET /api/v1/sync/notes</code></td><td>All notes with <code>path</code>, <code>rev</code> and <code>hash</code> (SHA-256 of the text). Send <code>If-None-Match</code> to get 304 when nothing changed</td></tr><tr><td><code>GET /api/v1/sync/note?path=</code></td><td>One note with its <code>body</code></td></tr><tr><td><code>PUT /api/v1/sync/note</code></td><td>Send <code>path</code>, <code>body</code> and <code>base</code>, the revision you have seen, or 0 for a new note</td></tr><tr><td><code>DELETE /api/v1/sync/note?path=&amp;base=</code></td><td>Moves a note to the trash</td></tr><tr><td><code>POST /api/v1/sync/move</code></td><td>Send <code>from</code>, <code>to</code> and <code>base</code></td></tr></table></div><p>When somebody changed the note since <code>base</code>, the answer is 409 with the current <code>rev</code> and <code>hash</code>, and nothing is written.</p><h2>The sync command</h2><pre>go build -o postil ./cmd/postil
+postil init -server {{.Base}} -dir ~/Notes
+postil status -dir ~/Notes
+postil sync -dir ~/Notes -watch 5s</pre>{{end}}

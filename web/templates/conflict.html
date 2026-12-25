@@ -1,0 +1,5 @@
+{{define "page"}}{{template "apptop" .}}<p class="lead">“{{.N.title}}” was changed in two places at the same time. Nothing is lost. Green lines are only in the copy, red lines are only in the note.</p>{{template "diff" .Diff}}
+<div class="grid2"><section class="card"><h3>Choose one</h3><p class="note">{{.N.path}}, changed {{ago .N.updated_at}}<br>{{.Copy.path}}</p><form method="post" class="row"><input type="hidden" name="rev" value="{{.N.rev}}"><input type="hidden" name="copy_rev" value="{{.Copy.rev}}"><button class="btn" name="do" value="first">Keep the note</button><button class="btn" name="do" value="copy">Use the copy</button><button class="btn ghost" name="do" value="both">Keep both notes</button></form></section>
+<section class="card"><h3>Or write the final text</h3><form method="post" class="form write"><input type="hidden" name="rev" value="{{.N.rev}}"><input type="hidden" name="copy_rev" value="{{.Copy.rev}}"><textarea name="body" aria-label="Final text">
+{{.Copy.body}}</textarea><button class="btn" name="do" value="edit">Save as the note</button></form></section></div>
+{{template "append" .}}{{end}}

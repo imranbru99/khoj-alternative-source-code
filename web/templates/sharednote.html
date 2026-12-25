@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<div class="notehead"><span class="path">By {{.N.person}}, changed {{ago .N.updated_at}}</span>{{if .Mine}}<a href="/app/notes/{{.N.id}}">Open with margin</a>{{end}}<a href="/app/shared">All shared notes</a></div><article class="read">{{.Html}}</article>
+{{template "append" .}}{{end}}

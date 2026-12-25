@@ -1,0 +1,11 @@
+{{define "page"}}{{template "pubtop" .}}<section class="hero"><div class="say"><h1>Notes that remember each other</h1><p class="lead">A second brain over a folder of plain files. Postil writes in the margin: who links here, what belongs together, and what you thought a year ago.</p><p class="row"><a class="btn" href="/register">Start with your notes</a><a class="btn ghost" href="{{.Brand.Repo}}">Read the source</a></p></div>
+<div class="sheet" role="img" aria-label="A note about slow things with remarks in its margin"><div class="page1"><h2>Slow things</h2><p>Things that only work when you do not hurry them: <b>Levain</b>, trees, learning Portuguese, friendship.</p><p>The common point is not patience. It is that <em>checking</em> does not help. You feed it, and you leave.</p><p>Trees talk to each other through roots and air. It takes them years, and nobody waits for the answer. See <b>The Overstory</b>.</p><h3>To do</h3><p>Ask <b>Mira</b> if a monthly letter about this makes sense, and who would read it.</p></div><div class="rim"><p><b>Newsletter</b>links here</p><p><b>The Overstory</b>links here, and shares “trees”</p><p><b>One year before</b>Our rye loaf was a brick, number three</p><p><b>Balcony</b>mentions “slow things” without a link</p></div></div></section>
+<section class="band"><div class="wrap"><div><h2>Your folder, in step</h2><p>Keep writing in the editor you like. A small command compares your folder with the server and moves every change to the other side.</p><p>When two devices change the same note, both texts are kept and you decide. An emptied folder does not empty your server.</p></div><pre><i>$</i> postil sync -dir ~/Notes
+upload   Bread/Levain.md
+download Trips/Portuguese.md
+rename   Ideas/Letter.md -&gt; Ideas/Newsletter.md
+conflict Trips/Lisbon trip.md (your text is kept as
+         Trips/Lisbon trip (conflict, laptop, …).md)
+Done: 1 up, 1 down, 1 renamed, 0 deleted here,
+0 deleted on the server, 1 conflicts.</pre></div></section>
+<div class="wrap"><img class="shot" src="/static/shot.jpg" alt="A note in Postil with its margin of links, mentions and related notes" width="1400" height="875"><h2>What it does</h2><div class="feats">{{range .Brand.Features}}<section><h3>{{.Title}}</h3><p>{{.Text}}</p></section>{{end}}</div><h2>Plans</h2>{{template "plans" .}}</div>{{template "pubend" .}}{{end}}
